@@ -25,7 +25,7 @@ set -o pipefail
 # ---------------------------------------------------------------------------
 REPO_URL="https://github.com/sweox/qwen-code-no-telemetry"
 NVM_VERSION="v0.40.3"
-NODE_VERSION="24"
+NODE_VERSION="22"
 NPM_PREFIX="${HOME}/.npm-global"   # npm global prefix — stays in $HOME
 NVM_DIR="${HOME}/.nvm"             # NVM install dir   — stays in $HOME
 
