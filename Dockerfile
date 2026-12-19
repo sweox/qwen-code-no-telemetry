@@ -31,6 +31,7 @@ RUN set -e; \
   pkg-config \
   gdb \
   git \
+  openssh-client \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
