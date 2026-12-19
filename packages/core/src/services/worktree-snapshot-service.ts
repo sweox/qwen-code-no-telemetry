@@ -614,8 +614,11 @@ async function checkoutMatchesCapture(
       if (entry.type === 'File') {
         const hash = createHash(objectFormat);
         hash.update(`blob ${entry.size}\0`);
-        for await (const chunk of entry.body) {
-          hash.update(chunk);
+        const reader = entry.body.getReader();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          hash.update(value);
         }
         captureEntry(
           rel,
